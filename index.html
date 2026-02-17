@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>web layout</title>
+	<style>
+	* {
+			box-sizing: border-box;
+		}
+	header {
+			position: relative;
+		}
+
+	body {
+			margin: 0;
+		}
+	#menu {
+			position: absolute;
+			top: 50%;
+			left: 20%;
+			transform: translateY(-50%);
+			list-style-type: none;
+			padding: 20px;
+			margin: 0;
+			overflow: hidden;
+		}
+	#menu li {
+			float: left;
+		}
+
+	li a {
+			display: block;
+			text-decoration: none;
+			font-family: arial, sans-serif;
+			color: black;
+			padding: 12px 20px;
+
+		}
+	#menu li a:hover {
+			color: orange;
+		}
+	#call {
+			text-decoration: none;
+			color: white;
+			font-family: arial, sans-serif;
+			background-color: #fa7e65;
+			padding: 12px 26px;
+			display: block;
+			position: absolute;
+			top: 85%;
+			right:12px;
+			border-radius: 20px;
+			transform: translateY(-50px);	
+		}
+
+	.active {
+			color: orange;
+		}
+	#content {
+			position: relative;
+		}
+	#content img {
+			display: block;
+			margin-left: auto;
+			margin-right: auto;
+		}
+	#content h1 {
+			font-family: arial;
+			font-size: 50pt;
+			position: absolute;
+			top:50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			margin: 0;
+		}
+	#article {
+			background-color: orange;
+			background-image: linear-gradient(to right, #fa7e64, #ebab28);
+			padding-bottom: 50px;
+		}
+	#article h2 {
+			padding-top: 20px;
+			color: white;
+			font-family: arial,  sans-serif;
+			font-size: 60pt;
+			text-align: center;
+		}
+	#article container {
+			width: 60%;
+			background-color: green;
+			margin: 0 auto;
+		}
+	.small {
+			width: 30%;
+			float: left;
+		}
+	.big {
+			width: 40%;
+			float: left;
+		}
+	.big .box {
+			width: 300px;
+			height: 300px;
+		}
+	.clearfix {
+			content: "";
+			display: block;
+			clear: both;
+		}
+	.small .box {
+			margin-top: 30px;
+		}
+	.box {
+			position: relative;
+			margin-left: auto;
+			margin-right: auto;
+			width: 250px ;
+			height: 250px;
+			background-color: grey;
+			border-radius: 50%;
+			border: 10px solid white;
+		}
+	.box img {
+			position: absolute;
+			left: 50%;
+			transform: translate(-50%,50%);
+		}
+	.box:hover {
+			background-color: white;
+		}
+	h3 {
+			text-align: center;
+			font-family: arial, sans-serif;
+			font-size: 20pt;
+			color: white;
+		}
+	.more {
+			text-decoration: none;
+			color: white;
+			background-color: black;
+			display: block;
+			width: 180px;
+			padding: 12px 20px;
+			font-family: arial;
+			font-size: 16pt;
+			margin-left: auto;
+			margin-right: auto;
+			border-radius: 20px;
+			text-align: center;
+		}
+	.more:hover {
+			color: black;
+			background-color: white;
+		}
+		.text {
+			width: 60%;
+			margin-left: auto;
+			margin-right: auto;
+		}
+		.text img {
+		display: block;
+		margin: 0 auto;
+	}
+	#section {
+			padding-bottom: 60px;
+		}
+	#section h1 {
+		font-family: arial;
+		text-align: center;
+		font-size: 30pt;
+		padding-top: 40px;
+	}
+	
+	#section p {
+		text-align: center;
+	}
+	#main {
+		font-family: arial, sans-serif;
+
+	}
+	#main h1 {
+		text-align: center;
+	}
+	.container {
+		overflow: hidden;
+		margin: 0 auto;
+		width: 60%;
+		background-color: orange;
+	}
+	.card {
+		 float: left;
+		 width: 50%;
+		 background-image: linear-gradient(to right, #fa7e64, #ebab28);
+		 margin-right: auto ;
+		 margin-left: auto;
+		 position: relative;
+	}
+	.price {
+		font-family: arial, sans-serif;
+		text-align: center;
+		padding: 20px;
+		color: white;
+	}
+	.box2 {
+		box-shadow:  0px 0px 4px gray;
+		padding: 40px ;
+		top: 0;
+		left: 0;
+		background-color: green;
+		width: 50%;
+		height: 400px ;
+		position: absolute;
+	}
+	.box2 span {
+		font-family: arial;
+		font-size: 26pt;
+		font-weight: bold;
+	}
+	.box2 hr {
+		width: 50px;
+	}
+	.box2 .text {
+		width: 100px;
+	}
+	#dance {
+		display: block;
+		margin-left: auto;
+		margin-right: auto;
+
+	}
+	.join {
+		background-color: black;
+		border-style: none;
+		color: white;
+		padding: 12px 20px;
+		border-radius: 30px;
+		margin: 0 auto;
+		display: block;
+	}
+	.join:hover {
+		background-color: orange;
+
+	}
+	.testimonial {
+	font-family: arial, sans-serif;
+	text-align: center;
+	background-image: url('images/bg.png');
+}
+.testimonial h2 {
+	padding-top: 10px;
+	font-family: arial, sans-serif;
+	font-size: 50pt;
+	text-align: center;
+}
+.comment {
+	width: 800px;
+	margin: 0 auto;
+	border-bottom-left-radius: 160px;
+	border-top-left-radius: 160px;
+	overflow: hidden;
+	background-color: white;
+}
+.comment img {
+	float: left;
+
+}
+.comment .client {
+	float: left;
+	width: 500px;
+	padding-left: 30px;
+	float: left;
+}
+.client h5 {
+	font-family: arial, sans-serif;
+	font-size: 20pt;
+	margin-bottom: 0;
+}
+.client .name{
+	color: orange;
+
+}
+.testimonial h2 {
+	padding-top: 30px;
+	font-family: arial, sans-serif;
+	font-size: 50pt;
+	text-align: center;
+}
+.comment1 {
+	width: 800px;
+	margin: 0 auto;
+	border-bottom-right-radius: 160px;
+	border-top-right-radius: 160px;
+	overflow: hidden;
+	background-color: white;
+	margin-bottom: 20px;
+}
+.comment1 img {
+	float: right;
+
+}
+.comment1 .client {
+	float: left;
+	width: 500px;
+	padding-left: 30px;
+	float: left;
+
+}
+.client h5 {
+	font-family: arial, sans-serif;
+	font-size: 20pt;
+	margin-bottom: 0;
+}
+.client .name{
+	color: orange;
+
+}
+
+.pricebox {
+	background-color: white;
+	width: 80%;
+	margin: 0 auto;
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+	margin-bottom: 20px;
+}
+.pricebox h4 {
+	color: black;
+	font-size: 24pt;
+	margin-top: 0;
+}
+.pricebox h4 span {
+	color: orange;
+}
+.pricebox p {
+	color: black;
+}
+.getintouch h3 {
+	color: black;
+	font-size: 30pt;
+}
+.getintouch form {
+	width: 500px;
+	margin: 0 auto;
+	padding: 20px;
+}
+.getintouch input, textarea {
+	width: 100%;
+	font-family: arial;
+	font-size: 16px;
+	border: 1px solid blue;
+	margin-bottom: 12px;
+	padding: 8px;
+	border-radius: 20px;
+	padding-left: 12px;
+}
+.getintouch button {
+	width: 100%;
+	background-color: #fa7e64;
+	padding: 8px;
+	color: white;
+	border-style: none;
+	border-radius: 20px;
+}
+.getintouch button:hover {
+	background-color: black;
+
+}
+footer {
+	background-color: #393939;
+	text-align: center;
+	padding: 30px;
+}
+footer ul {
+	list-style-type: none;
+	margin: 0 auto;
+	padding: 0 ;
+	overflow: hidden;
+	width: 400px;
+}
+footer ul li {
+	float: left;
+	margin-right: 80px;
+	font-family: sans-serif arial;
+	font-size: 16px;
+	color: white;
+}
+
+</style>
+
+</head>
+<body>
+	<header>
+		<img src="images/logo11.png">
+		<ul id="menu">
+			<li><a class="active"href="#">HOME</a></li>
+			<li><a href="#">ABOUT</a></li>
+			<li><a href="#">SERVICES</a></li>
+			<li><a href="#">CLIENT</a></li>
+			<li><a href="#">CONTACT US</a></li>	
+		</ul>
+		<a id="call" href="#">Call +123456787</a>
+	</header>
+	<div id="content">
+		<img src="images/11.4.png">
+		<h1>START DANCE</h1>
+	</div>
+	<div id="article">
+		<h2>OUR CLASSES</h2>
+		<div id="container"> 
+			<div class="small">
+				<div class="box">
+					<img src="images/11.5.png">
+				</div>
+				<h3>STYLE DANCE</h3>
+				<a class="more" href="#">READ MORE</a>
+			</div>
+			<div class="big">
+				<div class="box">
+					<img src="images/11.10.png">
+				</div>
+				<h3>ROCK DANCE</h3>
+				<a class="more" href="#">READ MORE</a>
+			</div>
+			<div class="small">
+				<div class="box">
+					<img src="images/11.11.png">
+				</div>
+				<h3>HIPHOP DANCE</h3>
+				<a class="more" href="#">READ MORE</a>
+			</div>
+			<div class="clearfix"></div>
+		</div>
+	</div>
+	<div id="section">
+		<div class="text">
+			<h1>About our dance studio</h1>
+			<p>English. Many desktop publishing <br>packages and web page editors now use Lorem Ipsum as their default model text and a search</p>
+			<img id="dance" src="images/11.14.png">
+			<p>English. Many desktop publishing <br>packages and web page editors now use Lorem Ipsum as their default model text and a search</p>
+			<a class="more" href="#">READ MORE</a>
+		</div>
+	</div>
+	<div id="main"> 
+		<h1>OUR PRICE</h1>
+		<div class="container">
+			<div class="card">
+				<h3>FIRST PRICE</h3>
+				<div class="pricebox">
+					<div class="price">
+						<h4><span>$</span>500</h4>
+						<p>Passages of Lorem Ipsum available, but the majority have suffered alteration </p>
+						<button class="join" type="button">JOIN NOW</button>
+					</div>
+				 </div>	
+			</div>
+
+			<div class="card">
+				<h3>SECOND PRICE</h3>
+				<div class="pricebox">
+				<div class="price">
+					<h4><span>$</span>1000</h4>
+					<p>Passages of Lorem Ipsum available, but the majority have suffered alteration </p>
+						<button class="join" type="button">JOIN NOW</button>
+				</div>
+				</div>
+			</div>
+		</div>
+	</div>
+		
+		<div class="testimonial">
+			<h2>TESTIMONIAL</h2>
+			<div class="comment">
+				<img src="images/person.png">
+				<div class="client">
+					<h5>Jonyro</h5>
+					<p class="name">Volutegef</p>
+					<p>nglish. Many desktop publishing <br>packages and web page editors now use Lorem Ipsum as their default model text and a search</p>
+				</div>
+			</div>
+			<div class="comment1">
+				<img src="images/person.png">
+				<div class="client">
+					<h5>Brian</h5>
+					<p class="name">Volddgdg</p>
+					<p>English. Many desktop publishing <br>packages and web page editors now use Lorem Ipsum as their default model text and a search</p>
+				</div>
+			</div>
+		</div>
+			
+
+		<div class="getintouch">
+			<h3>GET IN TOUCH </h3>
+			<form>
+				<input type="text" placeholder="Name">
+				<br>
+				<input type="text" placeholder="Phone Number">
+				<br>
+				<input type="text" placeholder="Email">
+				<br>
+				<input type="text" placeholder="Email">
+				<br>
+				<textarea rows="3" placeholder="message"></textarea>
+				<button type="button">SEND NOW</button>
+			</form>	
+		</div>
+		<footer>
+			<ul>
+				<li>Location</li>
+				<li>Phone</li>
+				<li>Email</li>
+			</ul>
+		</footer>
+
+</body>
+</html>
